@@ -39,3 +39,76 @@ Scope: one-off traffic study + public developer-surface reconnaissance focused o
 ## Notes
 - This ranking reflects currently discoverable public developer surfaces and one-off study context.
 - “Not observed” network paths in Firetoll under this run configuration are not treated as absence of capability.
+
+## Evidence appendix (Firetoll + research trace)
+
+### A) Firetoll evidence snapshot (bounded)
+- Firetoll session_id: 12 (live)
+- Capture posture: metadata-only (`body_access=none`, `bodies_stored=false`, websocket frames disabled)
+- Bounded flow sample used for evidence: `mcp__firetoll__query_flows(since=1788973039, limit=200)`
+- Observed sample window from returned flow timestamps: 2026-09-09T18:46:08Z -> 2026-09-09T18:57:30Z
+
+Sample host distribution (N=200 flows):
+- api.telegram.org: 82
+- openrouter.ai: 53
+- mcp.exa.ai: 13
+- api.keenable.ai: 13
+- api.godaddy.com: 11
+- grug402.dev: 10
+- github.com: 5
+- api.tavily.com: 5
+- api.firecrawl.dev: 5
+- search.parallel.ai: 3
+
+Sample status distribution (N=200 flows):
+- 200: 194
+- 401: 1
+- 402: 1
+- 422: 3
+- 429: 1
+
+Direct bank developer-host observation checks in this bounded window:
+- `host=developer.payments.jpmorgan.com` -> 0 flows
+- `host=developer.citi.com` -> 0 flows
+- `host=developer.wellsfargo.com` -> 0 flows
+- `host=develop.hsbc.com` -> 0 flows
+
+Interpretation constraint:
+- The one-off study used web-search/extract backends (for example mcp.exa.ai, api.keenable.ai, search.parallel.ai), so Firetoll primarily observed tool-provider traffic rather than direct bank-domain fetches in this run.
+
+### B) Firetoll findings evidence (signature-confidence)
+From `mcp__firetoll__get_findings(min_confidence="signature", limit=80)`:
+- Repeated `agent_egress` evidence for MCP method calls:
+  - host `mcp.exa.ai`, path `/mcp`, evidence includes `jsonrpc=2.0`, `method=tools/call`
+  - host `search.parallel.ai`, path `/mcp`, evidence includes `jsonrpc=2.0`, `method=tools/call`
+- Repeated `botdetect` evidence:
+  - host `api.godaddy.com`, path `/v1/domains/mcp`
+  - evidence includes `set-cookie=_abck`
+  - label `Akamai Bot Manager challenge`
+
+### C) Research evidence used for ranking decisions (public docs/pages)
+- J.P. Morgan:
+  - OAuth and onboarding flow: https://developer.payments.jpmorgan.com/api/oauth
+  - Quick start and first payment flow: https://developer.payments.jpmorgan.com/docs/quick-start
+  - Callback/webhook orientation in Global Payments: https://developer.payments.jpmorgan.com/docs/treasury/global-payments/capabilities/global-payments/callbacks
+- Citi:
+  - Payments lifecycle and status/webhook semantics: https://developer.citi.com/apidocs/outgoing-payments/payments/payments-overview/
+  - Account notifications (webhooks): https://developer.citi.com/apidocs/account-reporting/account-notifications/account-notifications-overview/
+- HSBC:
+  - Portal and API catalogue positioning: https://develop.hsbc.com
+  - Treasury payment initiation/status surface: https://develop.hsbc.com/api-overview/treasury-payment-initiation
+- Wells Fargo:
+  - Webhook services and integration references: https://developer.wellsfargo.com/documentation/api-references/webhook-services/v2/webhook-services-api-ref-v2
+  - Webhooks user-guide references: https://developer.wellsfargo.com/guides/user-guides/webhooks/webhooks
+- Barclays:
+  - API Exchange landing and sandbox/production posture: https://developer.barclays.com/
+
+## What would improve evidence quality in the next run
+1) Run a direct-host capture pass (browser or direct HTTP clients) against target bank developer domains during the study window so Firetoll can observe those hosts directly.
+2) Use the same bounded Firetoll workflow but expand the run length (for example 30-60 minutes) to reduce sampling noise.
+3) For deeper request/response semantics, enable richer Firetoll capture at the platform/operator configuration layer (not available via the approved MCP query tools in this session). Current mode is metadata-only by policy/config (`body_access=none`).
+4) Keep secret-redaction controls enabled when increasing capture granularity.
+
+## Configuration action status
+- Attempted to access Hermes runtime config in this environment to increase Firetoll granularity; `hermes` CLI is not present in PATH in this runner.
+- No Firetoll configuration changes were applied from this session.
