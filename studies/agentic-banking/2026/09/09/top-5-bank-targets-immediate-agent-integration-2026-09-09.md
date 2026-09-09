@@ -25,6 +25,40 @@ Scope: one-off traffic study + public developer-surface reconnaissance focused o
 - Why now: explicit sandbox/prod split, consent/payment-initiation style open-banking surfaces.
 - Agent fit: solid for consent-aware agent workflows and payment initiation paths.
 
+## Traffic study rerun details (2026-09-09)
+
+### Design patterns observed
+- Developer-portal roots with shallow entry points and docs-first navigation.
+- Most surfaces are documentation-heavy, human-readable, and still not especially agent-native.
+- JPMorgan, Citi, HSBC, Barclays, and Wells Fargo all expose clear public developer-doc paths, but the machine affordances are uneven.
+- Wells Fargo is the strongest discoverability story in this set thanks to its sitemap and broad docs inventory.
+
+### Bot protection observed
+- Citi: Akamai Bot Manager challenge (`set-cookie=_abck`)
+- Wells Fargo: Akamai Bot Manager challenge (`set-cookie=_abck`)
+- JPMorgan / HSBC / Barclays: no signature bot-detection finding observed in the bounded Firetoll results for this rerun.
+
+### Well-known / notable URIs observed
+- JPMorgan: `/docs/quick-start`
+- Citi: `/apidocs/outgoing-payments/payments/payments-overview/`
+- HSBC: `/api-overview/<redacted:high-entropy-segment>`
+- Barclays: `/`
+- Wells Fargo: `/documentation/api-references/webhook-services/v2/<redacted:high-entropy-segment>`
+
+### Public readiness scores
+| Bank | Domain | is-agentic.com | isitagentready.com |
+|---|---|---:|---:|
+| J.P. Morgan Payments | `developer.payments.jpmorgan.com` | 50 | 1 |
+| Citi | `developer.citi.com` | 40 | 0 |
+| HSBC | `develop.hsbc.com` | 39 | 0 |
+| Barclays | `developer.barclays.com` | 37 | 1 |
+| Wells Fargo | `developer.wellsfargo.com` | 43 | 1 |
+
+### Interpretation
+- Best agent-readiness signals in this set: JPMorgan, then Wells Fargo and Barclays.
+- Weakest scores: Citi and HSBC on isitagentready.com.
+- These surfaces are usable but still mostly classic developer portals, not agent-native surfaces.
+
 ## Fast rationale (selection criteria)
 - Webhook/callback maturity: event delivery + retry semantics are critical for autonomous agents.
 - Lifecycle completeness: initiate -> track -> reconcile -> exception handling.
