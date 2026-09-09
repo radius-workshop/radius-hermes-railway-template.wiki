@@ -65,8 +65,8 @@
 - local report path: `/app/reports/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
 - wiki file path: `studies/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
 - git branch: `master`
-- commit SHA: `41febb524847ab698af54c803333c4b5cecaf31c`
+- commit SHA: `5aea74f8c8c097bd999803f51f89c11237848135`
 - commit result: **committed**
 - push result: **success**
   - detail: `To https://github.com/radius-workshop/radius-hermes-railway-template.wiki.git
-   1bea3b6..41febb5  master -> master`
+   41febb5..5aea74f  master -> master`
