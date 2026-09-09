@@ -4,7 +4,95 @@ Date: 2026-09-09
 Revision: 2026-09-09 Firetoll direct-host rerun
 Scope: bounded Firetoll-captured public developer-surface reconnaissance for API discoverability, payment documentation, authentication documentation, webhook/callback documentation, and onboarding practicality.
 
-> **Evidence qualification:** This is a ranking of public developer-surface evidence, not a claim that any bank has been production-validated for autonomous payment integration. Firetoll directly observed documentation requests in the current live session, but did not observe successful authentication, payment creation, webhook delivery, settlement, or transaction payload semantics.
+> **Evidence qualification:** This is a ranking of public developer-surface and authentication-readiness evidence, not a claim that any bank has been production-validated for autonomous payment integration. The assessment below combines real HTTP retrievals with Firetoll flow metadata and official documentation. Firetoll directly observed documentation requests in the current live session, but did not observe credential submission, successful API authentication, payment creation, webhook delivery, settlement, or transaction payload semantics.
+
+> **Authentication scope:** “Consumer” means a person authenticating with the bank and granting consent; “business” means an organization or merchant authenticating its application; “agent” means software operating under a registered consumer-facing, business, or TPP identity. None of the five banks was observed offering a separate native “AI-agent login.”
+
+## Authentication Readiness summary
+
+Scores are evidence-weighted, not claims of production readiness. Maximum score: 20.
+
+| Bank | Consumer consent path | Business/API auth | Agent credential model | Sandbox/test path | Operational friction | Score |
+|---|---|---|---|---|---|---:|
+| J.P. Morgan Payments | Pay by Bank bank-login and consent; 3-D Secure for cardholder authentication | Mock OAuth client ID/secret; Testing/Production signed-JWT OAuth; mTLS and certificates | Business-owned project, keys/certificates, scopes, callback certificate | Mock environment and quick start | High certificate and product onboarding burden | 17 |
+| HSBC | Open Banking consent and bank authentication for personal/business account access | OAuth 2.0, mTLS/`tls_client_auth`, `private_key_jwt`, certificates, software statements | Registered app/TPP with certificates and market-specific regulatory identity | Dev Hub projects, test certificates, UK/HK sandbox | High regulatory and market-specific burden | 17 |
+| Wells Fargo | Product-specific consumer/embedded-finance consent; no universal consumer flow confirmed | API key/access token, OAuth 2.0, API scopes, certificates/mTLS for Validation/Production | Business app with scoped APIs, Sandbox → Validation → Production | Public Sandbox, Hello API, Webhooks Testing API | Moderate; bot signal and production certs | 16 |
+| Barclays API Exchange | Open Banking OAuth/OIDC consent and bank authentication | Client ID/secret or Private Key JWT, JWKS, SSA, mTLS/MATLS | Registered TPP/business, separate Sandbox/Live apps and certificates | Sandbox with stubbed identity provider | Very high directory/certificate burden | 16 |
+| Citi | Market/product-specific consent; no single universal consumer flow confirmed | OAuth client ID/secret, API-specific auth versions, client SSL/mTLS, encrypted callbacks | Registered organization/application with API-specific credentials and certificates | Portal registration and test access; product-specific | High API-specific onboarding and bot signal | 15 |
+
+**Scoring basis:** consumer consent evidence (0–3), business authentication evidence (0–4), agent credential separability/auditability (0–3), test/sandbox evidence (0–3), canonical documentation reachability (0–3), and friction penalty (0 to −3). The score is directional and should be replaced by authenticated sandbox results when authorized credentials are available.
+
+## Authentication Readiness assessments
+
+### J.P. Morgan Payments
+
+**Real HTTP + Firetoll evidence:** The probe window `1788997209–1788997218` retrieved HTTP 200 from `/api/authentication`, `/api/oauth`, and `/docs/treasury/pay-by-bank-us/index`. Firetoll session 13 recorded all three flows as `GET`, status `200`, attributed to `curl (via bash)`.
+
+- **Consumer:** Pay by Bank uses consumer consent, bank selection, bank login, account selection, and redirect back to the merchant. 3-D Secure provides issuer/cardholder authentication for eligible card payments.
+- **Business:** Mock supports OAuth with client ID and client secret. Client Testing and Production use OAuth with signed JWT assertions, client certificates, and environment-specific keys. mTLS, digital-signature, callback, and encryption certificates may be required by product.
+- **Agent:** Treat the agent as a business-owned application with a registered project, scoped access token, private key custody, certificate rotation, callback authentication, and human approval for payment execution. Never give the agent consumer bank credentials.
+- **Readiness:** Strong documentation and test path; high cryptographic and onboarding burden.
+
+Sources: https://developer.payments.jpmorgan.com/api/authentication, https://developer.payments.jpmorgan.com/api/oauth, https://developer.payments.jpmorgan.com/docs/treasury/pay-by-bank-us/index
+
+### Citi
+
+**Real HTTP + Firetoll evidence:** The same probe retrieved `/apidocs`, `/apidocs/outgoing-payments/payments/payments-overview/`, and the account-notifications documentation path with HTTP 200. Firetoll recorded the outgoing-payments path as `GET`/`200`; the account-notifications route included a `301` followed by `200`. Firetoll also detected the signature `set-cookie=_abck` on Citi documentation flows.
+
+- **Consumer:** Consumer authentication is product- and market-specific. The safe agent pattern is consent initiation followed by Citi-controlled customer authentication; the agent must not collect Citi online-banking credentials.
+- **Business:** Citi documentation describes access tokens, client ID/secret, multiple API authentication versions, client SSL certificates, and mTLS/two-way SSL. API access may require portal registration and product-specific approval.
+- **Agent:** Use an organization-owned registered application, least-privilege API credentials, certificate-backed callbacks, encrypted notification handling, and explicit payment approval policies. Authentication must be resolved per API rather than assumed globally.
+- **Readiness:** Strong payment and notification surfaces, but less uniform onboarding and meaningful bot-management friction.
+
+Sources: https://developer.citi.com/apidocs, https://developer.citi.com/apidocs/outgoing-payments/payments/payments-overview/, https://developer.citi.com/apidocs/account-reporting/account-notifications/account-notifications-overview
+
+### HSBC
+
+**Real HTTP + Firetoll evidence:** The probe retrieved the Open Banking getting-started page, Corporate Banking getting-started page, and personal/business account-information pages. Each returned HTTP 200 locally; Firetoll recorded four direct `GET` flows to `develop.hsbc.com` in the bounded window, all with status `200`, although high-entropy path segments were redacted.
+
+- **Consumer:** Open Banking supports customer consent and bank authentication for personal and business account information/payment journeys.
+- **Business:** HSBC exposes OAuth 2.0, client-credentials or authorization-code patterns, mTLS/`tls_client_auth`, `private_key_jwt`, certificates, Dev Hub projects, and test certificates. Some corporate APIs use signed JWT/JWS and message-level encryption.
+- **Agent:** A consumer agent should operate as a consented client; a business agent should operate under an organization; a regulated Open Banking agent/TPP may need software statements, qualified certificates, dynamic registration, and National Competent Authority status.
+- **Readiness:** Broadest explicit personal/business/TPP separation, but market-specific and regulatory requirements are substantial.
+
+Sources: https://develop.hsbc.com/knowledge-article/get-started-open-banking-apis, https://develop.hsbc.com/knowledge-article/get-started-corporate-banking-apis, https://develop.hsbc.com/ob-api-documentation/account-information-hk-personal, https://develop.hsbc.com/ob-api-documentation/account-information-hk-business
+
+### Barclays API Exchange
+
+**Real HTTP + Firetoll evidence:** The probe retrieved `/` and `/support/knowledge-base`, both HTTP 200. Firetoll recorded both direct `GET` flows with status `200`. The knowledge-base request is the evidence source for the authentication assessment.
+
+- **Consumer:** Open Banking OAuth/OIDC consent lets the customer authenticate with Barclays and approve scoped access. The agent must not handle customer credentials.
+- **Business:** Barclays supports client ID/secret or Private Key JWT, JWKS, Software Statement Assertions, and mTLS/MATLS. Sandbox and Live require separate applications and credentials.
+- **Agent:** The strongest model is a registered TPP/business agent with directory identity, transport certificate, signing keys, JWKS, separate environments, and explicit consent scopes.
+- **Readiness:** Technically strong for regulated Open Banking agents; operational friction is high because of directory, certificate, SSA, and mTLS requirements.
+
+Source: https://developer.barclays.com/support/knowledge-base
+
+### Wells Fargo
+
+**Real HTTP + Firetoll evidence:** The probe retrieved `/how-it-works`, `/developertools`, and the Instant Payments API reference. All returned HTTP 200 locally; Firetoll recorded all three direct `GET` flows with status `200`, attributed to `curl (via bash)`. The developer-tools page exposes OAuth 2.0, Hello Wells Fargo, Webhooks Services, and Webhooks Testing APIs. Earlier Firetoll findings included `set-cookie=_abck` on Wells Fargo documentation requests.
+
+- **Consumer:** Consumer/embedded-finance authentication is product-specific. A consumer agent should use an approved consent/account-linking experience and never receive Wells Fargo credentials or MFA secrets.
+- **Business:** Wells Fargo documents developer account registration, application creation, API subscriptions/scopes, API keys/access tokens, OAuth 2.0, Sandbox, Validation, Production, and mutual-authentication certificates. Sandbox does not require mTLS; Validation and Production do.
+- **Agent:** The clearest near-term business-agent model: create an app, subscribe to scoped APIs, test in Sandbox, validate certificates, then promote to Production. Webhooks Testing provides a controlled event workflow.
+- **Readiness:** Best practical business-agent onboarding evidence in this set, though consumer-specific auth and production certificate onboarding remain product-dependent.
+
+Sources: https://developer.wellsfargo.com/how-it-works, https://developer.wellsfargo.com/developertools, https://developer.wellsfargo.com/documentation/api-references/instant-payments/v1/instant-payments-api-ref-v1
+
+## Agent authentication policy for Radius
+
+Across all five banks, the agent should be modeled as software operating under a principal—not as an independent consumer identity:
+
+1. Store keys and certificates in an organization-controlled vault.
+2. Bind every credential to a named application and environment.
+3. Keep consumer consent separate from business API authorization.
+4. Use least-privilege scopes and explicit payment approval boundaries.
+5. Rotate keys/certificates and record certificate expiry.
+6. Verify webhook signatures or mTLS before processing events.
+7. Enforce idempotency, replay protection, and audit logging.
+8. Never ask consumers to provide online-banking passwords, OTPs, or MFA secrets to the agent.
+
+
 
 ## Evidence-based ranking
 
