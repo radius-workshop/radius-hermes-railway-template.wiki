@@ -112,3 +112,47 @@ From `mcp__firetoll__get_findings(min_confidence="signature", limit=80)`:
 ## Configuration action status
 - Attempted to access Hermes runtime config in this environment to increase Firetoll granularity; `hermes` CLI is not present in PATH in this runner.
 - No Firetoll configuration changes were applied from this session.
+
+## Rerun update (2026-09-09T19:11Z)
+
+### Firetoll mode verification after rerun
+- `body_access`: **none**
+- `bodies_stored`: **false**
+- `websocket_frames_captured`: **false**
+
+Requested full-capture mode (`body_access=full`, `bodies_stored=true`, `websocket_frames_captured=true`) is **not active** in this running deployment.
+
+### What changed in the rerun (improved direct-host evidence)
+
+A direct-host pass was executed from this runner using `curl` against the 5 ranked bank developer endpoints, then validated in Firetoll metadata.
+
+Observed direct bank-host flows in bounded window sample (N=400 total flows):
+- developer.payments.jpmorgan.com: 2 flows (HEAD+GET), status 200
+- developer.citi.com: 2 flows (HEAD+GET), status 200
+- develop.hsbc.com: 2 flows (HEAD+GET), status 200
+- developer.wellsfargo.com: 2 flows (HEAD+GET), status 200
+- developer.barclays.com: 2 flows (HEAD+GET), status 200
+
+Window bounds from sampled flows:
+- start: 2026-09-09T18:43:26Z
+- end: 2026-09-09T19:11:17Z
+
+Firetoll findings (signature-confidence) relevant to this rerun:
+- `botdetect` findings now include the direct bank-host pass for:
+  - developer.wellsfargo.com (`set-cookie=_abck`, Akamai Bot Manager challenge)
+  - developer.citi.com (`set-cookie=_abck`, Akamai Bot Manager challenge)
+- This indicates anti-bot/challenge signaling on those surfaces during our requests, even on successful 200 responses.
+
+### Interpretation update
+- The ranking still stands, and now has direct-host Firetoll evidence for all five targets from this environment.
+- However, payload-level semantics remain unavailable in current mode (metadata-only capture).
+
+### Action required to unlock full payload semantics
+
+This deployment hard-codes privacy-first Firetoll startup flags in `/app/scripts/entrypoint.sh`:
+- `--set firetoll_store_bodies=false`
+- `--set firetoll_body_access=none`
+
+To run full-mode studies, update startup/runtime configuration at deployment level to enable body storage/access and websocket frame capture, then restart Firetoll/agent so a new live session starts in that mode.
+
+Until that restart/reconfigure happens, Firetoll analysis remains metadata-only by design.
