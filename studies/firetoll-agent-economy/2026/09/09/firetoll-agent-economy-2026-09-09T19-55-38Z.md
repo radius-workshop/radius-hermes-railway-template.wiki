@@ -30,17 +30,18 @@
 
 ## EDGE/POLICY FRICTION CHANGES
 - Versus previous run file `firetoll-agent-economy-2026-09-09T19-33-55Z.md`:
-  - Flow volume: **+400** (0 → 400).
-  - Host breadth: **+15** (0 → 15).
-  - Friction rate: **+1.50pp** (0.00% → 1.50%).
-  - Policy pressure raw: **+2** (0 → 2).
-- Newly blocked/rate-limited hosts (401/403/429/5xx): `github.com`.
+  - Flow volume: **+0** (400 → 400).
+  - Host breadth: **-8** (23 → 15).
+  - Friction rate: **-1.00pp** (2.50% → 1.50%).
+  - Policy pressure raw: **-2** (4 → 2).
+- Newly blocked/rate-limited hosts (401/403/429/5xx): none observed.
+- Previously blocked/rate-limited hosts now not observed with 401/403/429/5xx: `api.github.com`.
 - Largest host-volume shifts:
-  - `api.telegram.org`: **+249** (0 → 249)
-  - `openrouter.ai`: **+60** (0 → 60)
-  - `grug402.dev`: **+26** (0 → 26)
-  - `api.godaddy.com`: **+26** (0 → 26)
-  - `github.com`: **+12** (0 → 12)
+  - `api.telegram.org`: **+34** (215 → 249)
+  - `registry.npmjs.org`: **-13** (13 → 0)
+  - `api.godaddy.com`: **-9** (35 → 26)
+  - `mcp.exa.ai`: **-8** (9 → 1)
+  - `openrouter.ai`: **+9** (51 → 60)
 - Current friction concentration:
   - `github.com`: 2×401
 
@@ -64,8 +65,8 @@
 - local report path: `/app/reports/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
 - wiki file path: `studies/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
 - git branch: `master`
-- commit SHA: `1bea3b69993d2adf340705259f2fd985680c0b77`
+- commit SHA: `41febb524847ab698af54c803333c4b5cecaf31c`
 - commit result: **committed**
 - push result: **success**
   - detail: `To https://github.com/radius-workshop/radius-hermes-railway-template.wiki.git
-   05aef55..1bea3b6  master -> master`
+   1bea3b6..41febb5  master -> master`
