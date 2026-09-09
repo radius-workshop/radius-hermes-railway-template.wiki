@@ -61,3 +61,11 @@
 - WebSocket frames are not captured; truncation/redaction rules create additional blind spots.
 
 ## PUBLISH STATUS
+- local report path: `/app/reports/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
+- wiki file path: `studies/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T19-55-38Z.md`
+- git branch: `master`
+- commit SHA: `1bea3b69993d2adf340705259f2fd985680c0b77`
+- commit result: **committed**
+- push result: **success**
+  - detail: `To https://github.com/radius-workshop/radius-hermes-railway-template.wiki.git
+   05aef55..1bea3b6  master -> master`
