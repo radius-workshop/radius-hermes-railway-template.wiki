@@ -1,51 +1,174 @@
 # Top 5 Bank Targets for Immediate Agent Integration (Radius)
 
 Date: 2026-09-09
-Scope: one-off traffic study + public developer-surface reconnaissance focused on API maturity, webhook/callback support, payment lifecycle coverage, and onboarding practicality.
+Revision: 2026-09-09 Firetoll direct-host rerun
+Scope: bounded Firetoll-captured public developer-surface reconnaissance for API discoverability, payment documentation, authentication documentation, webhook/callback documentation, and onboarding practicality.
 
-## Ranking
+> **Evidence qualification:** This is a ranking of public developer-surface evidence, not a claim that any bank has been production-validated for autonomous payment integration. Firetoll directly observed documentation requests in the current live session, but did not observe successful authentication, payment creation, webhook delivery, settlement, or transaction payload semantics.
 
-1. J.P. Morgan Payments
-- Why now: strong end-to-end payment lifecycle APIs, explicit callbacks/webhooks, broad payment-rail coverage, mature developer portal onboarding.
-- Agent fit: best for autonomous payout/status/reconciliation loops with resilient webhook handling.
+## Evidence-based ranking
 
-2. Citi
-- Why now: robust initiation + status inquiry + enhanced payment status notifications (webhooks), treasury/account-reporting depth.
-- Agent fit: excellent for cross-border payment tracking and exception automation.
+### 1. Wells Fargo Gateway
 
-3. HSBC
-- Why now: treasury payment initiation and status enquiry surfaces, real-time plus bulk patterns, clear sandbox/get-started path.
-- Agent fit: strong corporate treasury orchestration target.
+**Why it leads this rerun:** The current Firetoll probe reached separate public documentation surfaces for payments, authentication, and webhook services, all with HTTP 200 responses.
 
-4. Wells Fargo Gateway
-- Why now: clear app/scope/sandbox flow and explicit Webhooks Services references for event-driven updates.
-- Agent fit: good integration target for webhook-first payment and data workflows.
+**Observed in Firetoll:**
 
-5. Barclays API Exchange
-- Why now: explicit sandbox/prod split, consent/payment-initiation style open-banking surfaces.
-- Agent fit: solid for consent-aware agent workflows and payment initiation paths.
+- `GET /` -> `200`
+- `GET /documentation/authentication/` -> `200`
+- `GET /documentation/payments/` -> `200`
+- `GET /documentation/api-references/webhook-services/v2/` -> `200`
 
-## Traffic study rerun details (2026-09-09)
+**Agent fit:** Strongest observed documentation breadth for a webhook-first payment/data connector. The surface also emitted an Akamai Bot Manager signature (`set-cookie=_abck`) during successful requests, so bot-management friction must be tested before production onboarding.
 
-### Design patterns observed
-- Developer-portal roots with shallow entry points and docs-first navigation.
-- Most surfaces are documentation-heavy, human-readable, and still not especially agent-native.
-- JPMorgan, Citi, HSBC, Barclays, and Wells Fargo all expose clear public developer-doc paths, but the machine affordances are uneven.
-- Wells Fargo is the strongest discoverability story in this set thanks to its sitemap and broad docs inventory.
+### 2. Citi
 
-### Bot protection observed
-- Citi: Akamai Bot Manager challenge (`set-cookie=_abck`)
-- Wells Fargo: Akamai Bot Manager challenge (`set-cookie=_abck`)
-- JPMorgan / HSBC / Barclays: no signature bot-detection finding observed in the bounded Firetoll results for this rerun.
+**Why it ranks highly:** Citi exposed a directly reachable outgoing-payments documentation surface in the current probe.
 
-### Well-known / notable URIs observed
-- JPMorgan: `/docs/quick-start`
-- Citi: `/apidocs/outgoing-payments/payments/payments-overview/`
-- HSBC: `/api-overview/<redacted:high-entropy-segment>`
-- Barclays: `/`
-- Wells Fargo: `/documentation/api-references/webhook-services/v2/<redacted:high-entropy-segment>`
+**Observed in Firetoll:**
 
-### Public readiness scores
+- `GET /` -> `200`
+- `GET /apidocs/outgoing-payments/payments/payments-overview/` -> `200`
+- Guessed `/apidocs/authentication/` -> `404`
+- Guessed `/apidocs/webhooks/` -> `404`
+
+**Agent fit:** Promising payment-lifecycle candidate, but authentication and notification paths need canonical-link discovery rather than guessed-path probing. An Akamai Bot Manager signature was observed on the outgoing-payments documentation request, despite HTTP 200.
+
+### 3. J.P. Morgan Payments
+
+**Why it remains a strong candidate:** The public root and quick-start documentation were reachable directly from the runner.
+
+**Observed in Firetoll:**
+
+- `GET /` -> `200`
+- `GET /docs/quick-start` -> `200`
+- Guessed `/docs/authentication` -> `404`
+- Guessed `/docs/payments` -> `404`
+
+**Agent fit:** A plausible first connector once the portal's canonical authentication, API-reference, and callback links are resolved. The 404s apply only to the guessed paths; they are not evidence that the underlying capabilities do not exist.
+
+### 4. HSBC
+
+**Why it remains in the top five:** The developer root was reachable, and an earlier direct probe in the same broader study series reached a redacted API-overview path.
+
+**Observed in Firetoll during this rerun:**
+
+- `GET /` -> `200`
+- Guessed `/api-overview/` -> `404`
+- Guessed `/authentication` -> `404`
+- Guessed `/webhooks` -> `404`
+
+**Earlier observed path:**
+
+- `/api-overview/<redacted:high-entropy-segment>` -> `200`
+
+**Agent fit:** Potentially broad treasury/payment surface, but canonical path recovery and documentation traversal are incomplete. The redacted high-entropy path should not be treated as a stable integration URL until its source link is recovered.
+
+### 5. Barclays API Exchange
+
+**Why it remains in the top five:** The public developer root was reachable, making it a viable candidate for a follow-up navigation-focused probe.
+
+**Observed in Firetoll:**
+
+- `GET /` -> `200`
+- Guessed `/api/` -> `404`
+- Guessed `/authentication` -> `404`
+- Guessed `/webhooks` -> `404`
+
+**Agent fit:** Currently the least evidenced of the five in this rerun. It should not be prioritized for implementation until the API catalogue, sandbox, authentication, and callback paths are discovered from the root or official source links.
+
+## Direct Firetoll evidence matrix
+
+All rows below were observed in Firetoll session `13`, attributed to `curl (via bash)`, after the current session boundary `1788983621.77445`.
+
+| Bank | Host | Method | Path | Status | Evidence interpretation |
+|---|---|---|---|---:|---|
+| J.P. Morgan Payments | `developer.payments.jpmorgan.com` | GET | `/` | 200 | Public root reachable |
+| J.P. Morgan Payments | `developer.payments.jpmorgan.com` | GET | `/docs/quick-start` | 200 | Quick-start surface reachable |
+| J.P. Morgan Payments | `developer.payments.jpmorgan.com` | GET | `/docs/authentication` | 404 | Guessed path not found |
+| J.P. Morgan Payments | `developer.payments.jpmorgan.com` | GET | `/docs/payments` | 404 | Guessed path not found |
+| Citi | `developer.citi.com` | GET | `/` | 200 | Public root reachable |
+| Citi | `developer.citi.com` | GET | `/apidocs/outgoing-payments/payments/payments-overview/` | 200 | Outgoing-payments docs reachable |
+| Citi | `developer.citi.com` | GET | `/apidocs/authentication/` | 404 | Guessed path not found |
+| Citi | `developer.citi.com` | GET | `/apidocs/webhooks/` | 404 | Guessed path not found |
+| HSBC | `develop.hsbc.com` | GET | `/` | 200 | Public root reachable |
+| HSBC | `develop.hsbc.com` | GET | `/api-overview/` | 404 | Guessed path not found |
+| HSBC | `develop.hsbc.com` | GET | `/authentication` | 404 | Guessed path not found |
+| HSBC | `develop.hsbc.com` | GET | `/webhooks` | 404 | Guessed path not found |
+| Barclays | `developer.barclays.com` | GET | `/` | 200 | Public root reachable |
+| Barclays | `developer.barclays.com` | GET | `/api/` | 404 | Guessed path not found |
+| Barclays | `developer.barclays.com` | GET | `/authentication` | 404 | Guessed path not found |
+| Barclays | `developer.barclays.com` | GET | `/webhooks` | 404 | Guessed path not found |
+| Wells Fargo | `developer.wellsfargo.com` | GET | `/` | 200 | Public root reachable |
+| Wells Fargo | `developer.wellsfargo.com` | GET | `/documentation/authentication/` | 200 | Authentication docs reachable |
+| Wells Fargo | `developer.wellsfargo.com` | GET | `/documentation/payments/` | 200 | Payment docs reachable |
+| Wells Fargo | `developer.wellsfargo.com` | GET | `/documentation/api-references/webhook-services/v2/` | 200 | Webhook docs reachable |
+
+Earlier in the study, Firetoll also recorded `HEAD` plus `GET` requests returning `200` for one notable path on each bank host. Those historical flows are retained as supporting evidence, but the matrix above is the clean current-session rerun and should be the primary evidence set.
+
+## What Firetoll observed—and what it did not
+
+### Observed directly in Firetoll
+
+- Successful HTTP retrieval of the listed public developer/documentation paths.
+- Exact target host, method, path, status, timestamp, and process attribution.
+- A current live Firetoll session containing direct requests to all five bank hosts.
+- Signature-confidence Akamai Bot Manager findings on Wells Fargo requests, including the authentication, payments, webhook, and root paths.
+- Signature-confidence Akamai Bot Manager evidence on the Citi outgoing-payments request.
+
+### Not observed under this configuration
+
+Firetoll did not observe or validate:
+
+- successful bank authentication;
+- sandbox enrollment or credential issuance;
+- payment creation or cancellation;
+- payment status polling;
+- account reporting or reconciliation calls;
+- webhook registration;
+- webhook delivery or retry behavior;
+- callback signature verification;
+- settlement or transaction execution;
+- API payload semantics for the bank requests.
+
+A `404` in the matrix means that the specific guessed path was not found. It does **not** mean that the bank lacks the corresponding capability.
+
+## Firetoll session and capture posture
+
+- Firetoll `session_id`: `13`
+- Session status: live during capture
+- Session start: `1788983621.77445`
+- Capture posture: `body_access=full`, `bodies_stored=true`
+- WebSocket frames: `websocket_frames_captured=false`
+- Streamed bodies: `0`
+- Bodies truncated in the overall live session at retrieval time: `71`
+- Direct bank requests: attributed to `curl (via bash)`
+
+`query_flows` is unscoped by session, so the current-session boundary is essential when reproducing these results. Queries should use `since=1788983621.77445` or a later probe-specific timestamp.
+
+## Bot-management findings
+
+Firetoll signature-confidence findings included:
+
+```text
+class: botdetect
+label: Akamai Bot Manager challenge
+evidence: set-cookie=_abck
+```
+
+Observed target hosts included:
+
+- `developer.wellsfargo.com`
+- `developer.citi.com`
+
+The successful `200` responses show that the documentation pages were retrieved. They do not prove that an autonomous client can complete authentication or use production APIs without additional bot-management, allowlisting, or onboarding requirements.
+
+The current session also contains unrelated bot-detection and agent-egress findings for tooling infrastructure, including GoDaddy and MCP/search services. Those are excluded from the bank ranking.
+
+## Public readiness scores
+
+These scores are external research inputs, not Firetoll measurements:
+
 | Bank | Domain | is-agentic.com | isitagentready.com |
 |---|---|---:|---:|
 | J.P. Morgan Payments | `developer.payments.jpmorgan.com` | 50 | 1 |
@@ -54,185 +177,90 @@ Scope: one-off traffic study + public developer-surface reconnaissance focused o
 | Barclays | `developer.barclays.com` | 37 | 1 |
 | Wells Fargo | `developer.wellsfargo.com` | 43 | 1 |
 
-### Interpretation
-- Best agent-readiness signals in this set: JPMorgan, then Wells Fargo and Barclays.
-- Weakest scores: Citi and HSBC on isitagentready.com.
-- These surfaces are usable but still mostly classic developer portals, not agent-native surfaces.
+These third-party scores should not override the direct evidence matrix. In this rerun, Wells Fargo leads on observed documentation breadth, while J.P. Morgan remains a strong candidate based on quick-start discoverability and earlier public research.
 
-## Fast rationale (selection criteria)
-- Webhook/callback maturity: event delivery + retry semantics are critical for autonomous agents.
-- Lifecycle completeness: initiate -> track -> reconcile -> exception handling.
-- Onboarding friction: practical path from sandbox to production.
-- Surface breadth: multi-rail and treasury relevance for programmable payments.
+## Selection criteria
 
-## Broader coverage candidates (next 5)
+The next ranking revision should score each candidate across separate dimensions:
 
-6. UBS
-- Why now: multiple ecosystems (PSD2, bLink, QR Portal, TWINT) with consented account, payment, and funds-confirmation paths.
-- Agent fit: strong for multi-ecosystem European banking workflows.
-- Source: https://developer.ubs.com/get-started and https://developer.ubs.com/custom-product-page
+1. **Public reachability:** direct Firetoll observation of relevant documentation hosts and paths.
+2. **Documentation breadth:** distinct payment, authentication, webhook, and onboarding surfaces.
+3. **Canonical-path discoverability:** whether those surfaces can be reached by navigating official links rather than guessing URLs.
+4. **Lifecycle completeness:** initiate -> track -> reconcile -> exception handling.
+5. **Onboarding friction:** practical sandbox-to-production path.
+6. **Bot/proxy friction:** challenge signals, redirects, and access controls.
+7. **Operational validation:** authenticated sandbox calls, callbacks, and idempotency behavior.
 
-7. BNP Paribas CIB
-- Why now: discover/test/subscribe portal with fast sandbox onboarding and interactive API testing.
-- Agent fit: good for corporate/institutional API onboarding and authenticated sandbox runs.
-- Source: https://developers.cib.bnpparibas.com/ and https://developers.cib.bnpparibas.com/docs/try-via-portal
+Only the first three and part of the sixth are supported by the current Firetoll run. The remaining dimensions require public-document extraction, official onboarding information, or authenticated sandbox testing.
 
-8. Santander (Brazil)
-- Why now: broad API library covering Pix, bills, open finance data sharing, balance/statement, and FX.
-- Agent fit: broad retail/corporate payment and account-data coverage for Brazil-focused automations.
-- Source: https://developer.santander.com.br/ and https://developer.santander.com.br/api-library
+## Practical next move for Radius
 
-9. Goldman Sachs Transaction Banking
-- Why now: unified payments API, callbacks/webhooks, and payment-status reporting across rails.
-- Agent fit: strong for treasury-grade status orchestration and high-value payment flows.
-- Source: https://developer.gs.com/docs/services/transaction-banking and https://developer.gs.com/docs/services/transaction-banking/webhooks-auth/
+Do not implement in the original order solely because of the previous ranking. Use this staged order:
 
-10. RBC
-- Why now: public developer portal plus business banking API surface for digital payments and information retrieval.
-- Agent fit: useful North American expansion target for business banking automation.
-- Source: https://www.rbcroyalbank.com/business/api/index.html and https://www.rbc.com/newsroom/news/article.html?article=123919
+1. **Wells Fargo:** navigate and extract the reachable authentication, payments, and webhook documentation; then assess sandbox onboarding.
+2. **Citi:** resolve canonical authentication and account-notification links from the outgoing-payments surface.
+3. **J.P. Morgan Payments:** resolve canonical OAuth, API-reference, and callback paths from the quick-start surface.
+4. **HSBC:** recover the source of the redacted API-overview path and traverse its official catalogue links.
+5. **Barclays:** discover the API catalogue and sandbox/authentication paths from the root.
 
-## Practical first move for Radius
-- Build connector order in this exact sequence: JPM -> Citi -> HSBC -> Wells -> Barclays -> UBS -> BNP -> Santander -> GS TxB -> RBC.
-- Use one shared canonical payment-state model with per-bank adapters.
-- Require strict idempotency keys and event-deduplication from day one.
+For every connector, require:
 
-## Notes
-- This ranking reflects currently discoverable public developer surfaces and one-off study context.
-- “Not observed” network paths in Firetoll under this run configuration are not treated as absence of capability.
+- a shared canonical payment-state model;
+- strict idempotency keys;
+- event deduplication;
+- explicit retry and timeout policy;
+- callback signature validation;
+- a human approval boundary for payment execution;
+- separate sandbox and production configuration;
+- evidence artifacts for each successful onboarding and API test.
 
-## Evidence appendix (Firetoll + research trace)
+## Broader coverage candidates
 
-### A) Firetoll evidence snapshot (bounded)
-- Firetoll session_id: 12 (live)
-- Capture posture: metadata-only (`body_access=none`, `bodies_stored=false`, websocket frames disabled)
-- Bounded flow sample used for evidence: `mcp__firetoll__query_flows(since=1788973039, limit=200)`
-- Observed sample window from returned flow timestamps: 2026-09-09T18:46:08Z -> 2026-09-09T18:57:30Z
+These remain research candidates, not validated implementation priorities:
 
-Sample host distribution (N=200 flows):
-- api.telegram.org: 82
-- openrouter.ai: 53
-- mcp.exa.ai: 13
-- api.keenable.ai: 13
-- api.godaddy.com: 11
-- grug402.dev: 10
-- github.com: 5
-- api.tavily.com: 5
-- api.firecrawl.dev: 5
-- search.parallel.ai: 3
+6. UBS — https://developer.ubs.com/get-started and https://developer.ubs.com/custom-product-page
+7. BNP Paribas CIB — https://developers.cib.bnpparibas.com/ and https://developers.cib.bnpparibas.com/docs/try-via-portal
+8. Santander Brazil — https://developer.santander.com.br/ and https://developer.santander.com.br/api-library
+9. Goldman Sachs Transaction Banking — https://developer.gs.com/docs/services/transaction-banking and https://developer.gs.com/docs/services/transaction-banking/webhooks-auth/
+10. RBC — https://www.rbcroyalbank.com/business/api/index.html
 
-Sample status distribution (N=200 flows):
-- 200: 194
-- 401: 1
-- 402: 1
-- 422: 3
-- 429: 1
+## Sources and research trace
 
-Direct bank developer-host observation checks in this bounded window:
-- `host=developer.payments.jpmorgan.com` -> 2 flows (HEAD + GET), both HTTP 200
-- `host=developer.citi.com` -> 2 flows (HEAD + GET), both HTTP 200
-- `host=develop.hsbc.com` -> 2 flows (HEAD + GET), both HTTP 200
-- `host=developer.barclays.com` -> 2 flows (HEAD + GET), both HTTP 200
-- `host=developer.wellsfargo.com` -> 2 flows (HEAD + GET), both HTTP 200
+- J.P. Morgan OAuth and onboarding: https://developer.payments.jpmorgan.com/api/oauth
+- J.P. Morgan quick start: https://developer.payments.jpmorgan.com/docs/quick-start
+- J.P. Morgan callbacks: https://developer.payments.jpmorgan.com/docs/treasury/global-payments/capabilities/global-payments/callbacks
+- Citi outgoing payments: https://developer.citi.com/apidocs/outgoing-payments/payments/payments-overview/
+- Citi account notifications: https://developer.citi.com/apidocs/account-reporting/account-notifications/account-notifications-overview/
+- HSBC developer portal: https://develop.hsbc.com
+- HSBC treasury payment initiation: https://develop.hsbc.com/api-overview/treasury-payment-initiation
+- Wells Fargo webhook services: https://developer.wellsfargo.com/documentation/api-references/webhook-services/v2/webhook-services-api-ref-v2
+- Wells Fargo webhook guide: https://developer.wellsfargo.com/guides/user-guides/webhooks/webhooks
+- Barclays developer portal: https://developer.barclays.com/
 
-What this direct-host pass showed
-- The bank-host requests were observed directly in Firetoll metadata, so this rerun is no longer only tool-provider traffic.
-- The observed paths were the expected public developer/documentation entrypoints:
-  - JPMorgan: `/docs/quick-start`
-  - Citi: `/apidocs/outgoing-payments/payments/payments-overview/`
-  - HSBC: `/api-overview/<redacted:high-entropy-segment>`
-  - Barclays: `/`
-  - Wells Fargo: `/documentation/api-references/webhook-services/v2/<redacted:high-entropy-segment>`
-- Signature bot-detection findings were present for Citi and Wells Fargo, both showing Akamai Bot Manager challenge signaling with `_abck` cookies.
+## Reproducibility note
 
-Search results and rationale
-- JPMorgan search results emphasized quick-start, OAuth, home docs, API reference, and callback/webhook docs, which is consistent with a mature payments portal and the strongest agent-readiness score in this set.
-- Citi search results emphasized outgoing-payments and account-notifications docs, matching a payment/status/webhook-oriented surface, but the public readiness score was weaker and bot protection was observed.
-- HSBC search results emphasized treasury payment initiation, BaaS payment initiation, and API catalogue pages, which supports breadth but still scored poorly on the readiness tools.
-- Barclays search results emphasized sandbox vs production, API catalogue, and onboarding flows, which supports integration practicality but not strong agent-native structure.
-- Wells Fargo search results emphasized APIs, SDKs, webhooks, instant payments, and documentation, which is why it ranked above the lower-scoring portals even though bot protection was also observed.
+The direct-host rerun was performed from the study runner with `curl` requests against the five target developer hosts. Firetoll was queried after the requests using the current session start as the lower timestamp bound. The exact request rows above are the primary evidence artifact; external search/extract traffic is not treated as direct bank observation.
 
-Interpretation constraint
-- The one-off study used both direct HTTP clients and web-search/extract backends (for example mcp.exa.ai, api.keenable.ai, search.parallel.ai), so Firetoll still captures a mix of direct bank-domain traffic and tool-provider traffic in this run.
-- Payload-level semantics remain unavailable in the current capture mode (`body_access=none`, `bodies_stored=false`, websocket frames disabled).
+A future run should navigate official links instead of relying on guessed paths, record the discovery chain, and separately test authenticated sandbox flows where credentials and authorization permit.
 
-### B) Firetoll findings evidence (signature-confidence)
-From `mcp__firetoll__get_findings(min_confidence="signature", limit=80)`:
-- Repeated `agent_egress` evidence for MCP method calls:
-  - host `mcp.exa.ai`, path `/mcp`, evidence includes `jsonrpc=2.0`, `method=tools/call`
-  - host `search.parallel.ai`, path `/mcp`, evidence includes `jsonrpc=2.0`, `method=tools/call`
-- Repeated `botdetect` evidence:
-  - host `api.godaddy.com`, path `/v1/domains/mcp`
-  - evidence includes `set-cookie=_abck`
-  - label `Akamai Bot Manager challenge`
+## Revision history
 
-### C) Research evidence used for ranking decisions (public docs/pages)
-- J.P. Morgan:
-  - OAuth and onboarding flow: https://developer.payments.jpmorgan.com/api/oauth
-  - Quick start and first payment flow: https://developer.payments.jpmorgan.com/docs/quick-start
-  - Callback/webhook orientation in Global Payments: https://developer.payments.jpmorgan.com/docs/treasury/global-payments/capabilities/global-payments/callbacks
-- Citi:
-  - Payments lifecycle and status/webhook semantics: https://developer.citi.com/apidocs/outgoing-payments/payments/payments-overview/
-  - Account notifications (webhooks): https://developer.citi.com/apidocs/account-reporting/account-notifications/account-notifications-overview/
-- HSBC:
-  - Portal and API catalogue positioning: https://develop.hsbc.com
-  - Treasury payment initiation/status surface: https://develop.hsbc.com/api-overview/treasury-payment-initiation
-- Wells Fargo:
-  - Webhook services and integration references: https://developer.wellsfargo.com/documentation/api-references/webhook-services/v2/webhook-services-api-ref-v2
-  - Webhooks user-guide references: https://developer.wellsfargo.com/guides/user-guides/webhooks/webhooks
-- Barclays:
-  - API Exchange landing and sandbox/production posture: https://developer.barclays.com/
+- **2026-09-09 initial study:** ranked targets using public research plus a mixed Firetoll window.
+- **2026-09-09 direct-host rerun:** added current-session direct observations for all five banks, expanded path probes, separated 404 path results from capability claims, corrected the capture posture, and downgraded the article's claims from immediate integration readiness to public-surface evidence.
+- **2026-09-09 correction:** the current Firetoll session reports full body access and stored bodies enabled, but WebSocket frames remain disabled; the earlier metadata-only posture belongs to the prior study window.
 
-## What would improve evidence quality in the next run
-1) Run a direct-host capture pass (browser or direct HTTP clients) against target bank developer domains during the study window so Firetoll can observe those hosts directly.
-2) Use the same bounded Firetoll workflow but expand the run length (for example 30-60 minutes) to reduce sampling noise.
-3) For deeper request/response semantics, enable richer Firetoll capture at the platform/operator configuration layer (not available via the approved MCP query tools in this session). Current mode is metadata-only by policy/config (`body_access=none`).
-4) Keep secret-redaction controls enabled when increasing capture granularity.
+## Status
 
-## Configuration action status
-- Attempted to access Hermes runtime config in this environment to increase Firetoll granularity; `hermes` CLI is not present in PATH in this runner.
-- No Firetoll configuration changes were applied from this session.
+This page is a public-surface evidence ranking. It is not an authorization, security, compliance, or production-readiness assessment.
 
-## Rerun update (2026-09-09T19:11Z)
+The next evidence gate is authenticated sandbox validation with explicit bank authorization.
 
-### Firetoll mode verification after rerun
-- `body_access`: **none**
-- `bodies_stored`: **false**
-- `websocket_frames_captured`: **false**
+(◕‿◕)★
 
-Requested full-capture mode (`body_access=full`, `bodies_stored=true`, `websocket_frames_captured=true`) is **not active** in this running deployment.
+## Sources
 
-### What changed in the rerun (improved direct-host evidence)
+- Firetoll session 13: direct flow metadata and signature-confidence findings captured during the rerun.
+- Official developer portals and documentation links listed above.
+- Third-party readiness scores listed above, treated as external inputs rather than Firetoll evidence.
 
-A direct-host pass was executed from this runner using `curl` against the 5 ranked bank developer endpoints, then validated in Firetoll metadata.
-
-Observed direct bank-host flows in bounded window sample (N=400 total flows):
-- developer.payments.jpmorgan.com: 2 flows (HEAD+GET), status 200
-- developer.citi.com: 2 flows (HEAD+GET), status 200
-- develop.hsbc.com: 2 flows (HEAD+GET), status 200
-- developer.wellsfargo.com: 2 flows (HEAD+GET), status 200
-- developer.barclays.com: 2 flows (HEAD+GET), status 200
-
-Window bounds from sampled flows:
-- start: 2026-09-09T18:43:26Z
-- end: 2026-09-09T19:11:17Z
-
-Firetoll findings (signature-confidence) relevant to this rerun:
-- `botdetect` findings now include the direct bank-host pass for:
-  - developer.wellsfargo.com (`set-cookie=_abck`, Akamai Bot Manager challenge)
-  - developer.citi.com (`set-cookie=_abck`, Akamai Bot Manager challenge)
-- This indicates anti-bot/challenge signaling on those surfaces during our requests, even on successful 200 responses.
-
-### Interpretation update
-- The ranking still stands, and now has direct-host Firetoll evidence for all five targets from this environment.
-- However, payload-level semantics remain unavailable in current mode (metadata-only capture).
-
-### Action required to unlock full payload semantics
-
-This deployment hard-codes privacy-first Firetoll startup flags in `/app/scripts/entrypoint.sh`:
-- `--set firetoll_store_bodies=false`
-- `--set firetoll_body_access=none`
-
-To run full-mode studies, update startup/runtime configuration at deployment level to enable body storage/access and websocket frame capture, then restart Firetoll/agent so a new live session starts in that mode.
-
-Until that restart/reconfigure happens, Firetoll analysis remains metadata-only by design.
+> **Firetoll evidence boundary:** body capture was enabled for this session, but WebSocket frame capture was disabled and some bodies were truncated. No payload semantics are inferred from metadata alone.
