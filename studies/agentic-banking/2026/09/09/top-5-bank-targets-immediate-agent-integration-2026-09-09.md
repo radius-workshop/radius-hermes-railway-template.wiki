@@ -31,8 +31,35 @@ Scope: one-off traffic study + public developer-surface reconnaissance focused o
 - Onboarding friction: practical path from sandbox to production.
 - Surface breadth: multi-rail and treasury relevance for programmable payments.
 
+## Broader coverage candidates (next 5)
+
+6. UBS
+- Why now: multiple ecosystems (PSD2, bLink, QR Portal, TWINT) with consented account, payment, and funds-confirmation paths.
+- Agent fit: strong for multi-ecosystem European banking workflows.
+- Source: https://developer.ubs.com/get-started and https://developer.ubs.com/custom-product-page
+
+7. BNP Paribas CIB
+- Why now: discover/test/subscribe portal with fast sandbox onboarding and interactive API testing.
+- Agent fit: good for corporate/institutional API onboarding and authenticated sandbox runs.
+- Source: https://developers.cib.bnpparibas.com/ and https://developers.cib.bnpparibas.com/docs/try-via-portal
+
+8. Santander (Brazil)
+- Why now: broad API library covering Pix, bills, open finance data sharing, balance/statement, and FX.
+- Agent fit: broad retail/corporate payment and account-data coverage for Brazil-focused automations.
+- Source: https://developer.santander.com.br/ and https://developer.santander.com.br/api-library
+
+9. Goldman Sachs Transaction Banking
+- Why now: unified payments API, callbacks/webhooks, and payment-status reporting across rails.
+- Agent fit: strong for treasury-grade status orchestration and high-value payment flows.
+- Source: https://developer.gs.com/docs/services/transaction-banking and https://developer.gs.com/docs/services/transaction-banking/webhooks-auth/
+
+10. RBC
+- Why now: public developer portal plus business banking API surface for digital payments and information retrieval.
+- Agent fit: useful North American expansion target for business banking automation.
+- Source: https://www.rbcroyalbank.com/business/api/index.html and https://www.rbc.com/newsroom/news/article.html?article=123919
+
 ## Practical first move for Radius
-- Build connector order in this exact sequence: JPM -> Citi -> HSBC -> Wells -> Barclays.
+- Build connector order in this exact sequence: JPM -> Citi -> HSBC -> Wells -> Barclays -> UBS -> BNP -> Santander -> GS TxB -> RBC.
 - Use one shared canonical payment-state model with per-bank adapters.
 - Require strict idempotency keys and event-deduplication from day one.
 
