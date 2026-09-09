@@ -61,4 +61,8 @@
 - Not observed under this capture configuration should be treated as not observed, not as definitive absence.
 
 ## 8) PUBLISH STATUS
-- Pending git publish steps.
+- local report path: /app/reports/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T16-26-56Z.md
+- wiki file path: studies/firetoll-agent-economy/2026/09/09/firetoll-agent-economy-2026-09-09T16-26-56Z.md
+- git branch: master
+- commit SHA: 6a7a8461baaf4e6f38f0b13b7b861834d8b4855a
+- push result: success (origin/master updated to 6a7a8461baaf4e6f38f0b13b7b861834d8b4855a)
