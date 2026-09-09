@@ -129,13 +129,32 @@ Sample status distribution (N=200 flows):
 - 429: 1
 
 Direct bank developer-host observation checks in this bounded window:
-- `host=developer.payments.jpmorgan.com` -> 0 flows
-- `host=developer.citi.com` -> 0 flows
-- `host=developer.wellsfargo.com` -> 0 flows
-- `host=develop.hsbc.com` -> 0 flows
+- `host=developer.payments.jpmorgan.com` -> 2 flows (HEAD + GET), both HTTP 200
+- `host=developer.citi.com` -> 2 flows (HEAD + GET), both HTTP 200
+- `host=develop.hsbc.com` -> 2 flows (HEAD + GET), both HTTP 200
+- `host=developer.barclays.com` -> 2 flows (HEAD + GET), both HTTP 200
+- `host=developer.wellsfargo.com` -> 2 flows (HEAD + GET), both HTTP 200
 
-Interpretation constraint:
-- The one-off study used web-search/extract backends (for example mcp.exa.ai, api.keenable.ai, search.parallel.ai), so Firetoll primarily observed tool-provider traffic rather than direct bank-domain fetches in this run.
+What this direct-host pass showed
+- The bank-host requests were observed directly in Firetoll metadata, so this rerun is no longer only tool-provider traffic.
+- The observed paths were the expected public developer/documentation entrypoints:
+  - JPMorgan: `/docs/quick-start`
+  - Citi: `/apidocs/outgoing-payments/payments/payments-overview/`
+  - HSBC: `/api-overview/<redacted:high-entropy-segment>`
+  - Barclays: `/`
+  - Wells Fargo: `/documentation/api-references/webhook-services/v2/<redacted:high-entropy-segment>`
+- Signature bot-detection findings were present for Citi and Wells Fargo, both showing Akamai Bot Manager challenge signaling with `_abck` cookies.
+
+Search results and rationale
+- JPMorgan search results emphasized quick-start, OAuth, home docs, API reference, and callback/webhook docs, which is consistent with a mature payments portal and the strongest agent-readiness score in this set.
+- Citi search results emphasized outgoing-payments and account-notifications docs, matching a payment/status/webhook-oriented surface, but the public readiness score was weaker and bot protection was observed.
+- HSBC search results emphasized treasury payment initiation, BaaS payment initiation, and API catalogue pages, which supports breadth but still scored poorly on the readiness tools.
+- Barclays search results emphasized sandbox vs production, API catalogue, and onboarding flows, which supports integration practicality but not strong agent-native structure.
+- Wells Fargo search results emphasized APIs, SDKs, webhooks, instant payments, and documentation, which is why it ranked above the lower-scoring portals even though bot protection was also observed.
+
+Interpretation constraint
+- The one-off study used both direct HTTP clients and web-search/extract backends (for example mcp.exa.ai, api.keenable.ai, search.parallel.ai), so Firetoll still captures a mix of direct bank-domain traffic and tool-provider traffic in this run.
+- Payload-level semantics remain unavailable in the current capture mode (`body_access=none`, `bodies_stored=false`, websocket frames disabled).
 
 ### B) Firetoll findings evidence (signature-confidence)
 From `mcp__firetoll__get_findings(min_confidence="signature", limit=80)`:
