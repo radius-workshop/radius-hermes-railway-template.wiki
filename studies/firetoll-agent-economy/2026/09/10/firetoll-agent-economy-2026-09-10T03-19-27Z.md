@@ -48,8 +48,8 @@
 - Query was bounded by time filter (`since`) plus local `created_at` windowing; sample size from pull: **1111** flows across two windows.
 
 ## 8) PUBLISH STATUS
-- Local report path: _PENDING_
-- Wiki file path: _PENDING_
-- Git branch: _PENDING_
-- Commit SHA: _PENDING_
-- Push result: _PENDING_
+- Local report path: `/app/reports/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T03-19-27Z.md`
+- Wiki file path: `studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T03-19-27Z.md`
+- Git branch: `master`
+- Commit SHA: `7127e660f6e356ce6973bcb8b46e312b8d01961a`
+- Push result: success (origin master updated)
