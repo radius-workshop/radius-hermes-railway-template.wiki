@@ -53,8 +53,8 @@
 - Results are limited to captured flows under the current Firetoll capture configuration and limit window.
 
 ## 8) PUBLISH STATUS
-- local report path: PENDING
-- wiki file path: PENDING
-- git branch: PENDING
-- commit SHA: PENDING
-- push result: PENDING
+- local report path: `/app/reports/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T04-23-29Z.md`
+- wiki file path: `studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T04-23-29Z.md`
+- git branch: `master`
+- commit SHA: `2b0d9ca8d6aeb2a64c0d08de6031f595491f5843`
+- push result: success
