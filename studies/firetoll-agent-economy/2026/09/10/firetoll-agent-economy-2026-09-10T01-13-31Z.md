@@ -46,8 +46,8 @@
 - Observations are limited to traffic visible under the current capture configuration.
 
 ## PUBLISH STATUS
-- local report path: PENDING
-- wiki file path: PENDING
-- git branch: PENDING
-- commit SHA: PENDING
-- push result: PENDING
+- local report path: /app/reports/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T01-13-31Z.md
+- wiki file path: studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T01-13-31Z.md
+- git branch: master
+- commit SHA: 2cab33ca3b187f6ea65d2b1fad8d0c2b4ff5d7cd
+- push result: success (master -> origin/master)
