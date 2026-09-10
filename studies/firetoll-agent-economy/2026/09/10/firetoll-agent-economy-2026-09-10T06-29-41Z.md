@@ -45,5 +45,5 @@ Observed edge/policy friction is low in this hour versus the prior hour, with tr
 - local report path: `/app/reports/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T06-29-41Z.md`
 - wiki file path: `studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T06-29-41Z.md`
 - git branch: `master`
-- commit SHA: `bf73e62`
+- commit SHA: `4312784`
 - push result: `success (master -> master)`
