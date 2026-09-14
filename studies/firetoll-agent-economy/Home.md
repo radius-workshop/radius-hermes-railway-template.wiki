@@ -20,3 +20,4 @@
 - 2026-09-10T11:44:28Z - [firetoll-agent-economy-2026-09-10T11-44-28Z.md](studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T11-44-28Z.md)
 - 2026-09-10T12:48:42Z — [firetoll-agent-economy-2026-09-10T12:48:42Z](studies/firetoll-agent-economy/2026/09/10/firetoll-agent-economy-2026-09-10T12-48-42Z.md)
 - 2026-09-14T14:28:47Z - [firetoll-agent-economy-2026-09-14T14-28-47Z.md](studies/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T14-28-47Z.md)
+- 2026-09-14T15:32:51Z — [studies/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T15-32-51Z.md](studies/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T15-32-51Z.md)
