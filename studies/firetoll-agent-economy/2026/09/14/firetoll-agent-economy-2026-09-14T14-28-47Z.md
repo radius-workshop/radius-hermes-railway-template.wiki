@@ -44,7 +44,7 @@
 
 ## 8) PUBLISH STATUS
 - Local report path: `/app/reports/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T14-28-47Z.md`
-- Wiki file path: pending
+- Wiki file path: `studies/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T14-28-47Z.md`
 - Git branch: master
-- Commit SHA: pending
-- Push result: pending
+- Commit SHA: `018aff7b1cae04af275bf3ac4b35a3992a1c7ae0`
+- Push result: success (master -> master)
