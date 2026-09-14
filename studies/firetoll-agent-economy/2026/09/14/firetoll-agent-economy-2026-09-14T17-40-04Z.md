@@ -46,6 +46,6 @@ Based on metadata only, traffic remains operationally stable with negligible edg
 ## 8) PUBLISH STATUS
 - local report path: `/app/reports/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T17-40-04Z.md`
 - wiki file path: `studies/firetoll-agent-economy/2026/09/14/firetoll-agent-economy-2026-09-14T17-40-04Z.md`
-- git branch: `PENDING`
-- commit SHA: `PENDING`
-- push result: `PENDING`
+- git branch: `master`
+- commit SHA: `0c0324f6da4a847d8886f29dd8771047470b0ee3`
+- push result: `success (master -> master)`
